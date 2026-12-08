@@ -2,7 +2,7 @@
 
 **Author:** David G. Radcliffe
 
-[Read the paper (PDF)](sparse-valuations-revised.pdf) · [LaTeX source](sparse-valuations-revised.tex)
+[aiXiv:2612.02954](https://aixiv.online/abs/2612.02954) · [Read the paper (PDF)](sparse-valuations-revised.pdf) · [LaTeX source](sparse-valuations-revised.tex)
 
 For a prime p dividing the digit base b, the paper bounds the p-adic valuation of a positive integer N not divisible by b in terms of its number m of nonzero base-b digits:
 
@@ -26,7 +26,13 @@ The source is self-contained: its bibliography is included, and no external figu
 
 The article was entirely written by AI. The manuscript states: “This text was written using OpenAI GPT-6 Astra and Claude Opus.” The available session logs also identify a Claude Fable revision run. The aiXiv contribution declaration is `ai-authored`.
 
-The available proof-development, revision, and review sessions accompany the aiXiv submission, with identifying details and secrets redacted. The sessions are published with the aiXiv record rather than stored in this repository.
+Three complete research sessions are attached to the [aiXiv process record](https://aixiv.online/abs/2612.02954#process), with identifying details and secrets redacted:
+
+- [Claude proof development](https://aixiv.online/trace/499/view): `244a3edb-2abc-4504-8d61-acbbbc498257`.
+- [Claude manuscript revision](https://aixiv.online/trace/500/view): `940bb2f8-77fa-48bd-a3ad-4acc990878fb`.
+- [Codex review and publication preparation](https://aixiv.online/trace/501/view): `01a17dce-a3af-7ac1-a4d1-89bc8bf4ffbf`.
+
+The sessions are hosted by aiXiv. Their full SHA-256 hashes and the paper's priority record are preserved in [aixiv-publication.json](aixiv-publication.json). An empty session containing only a `/clear` command was not attached.
 
 ## Publication metadata
 

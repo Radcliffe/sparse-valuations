@@ -6,10 +6,15 @@ authors:
   - family-names: Radcliffe
     given-names: David G.
 repository-code: "https://github.com/Radcliffe/sparse-valuations"
-url: "https://github.com/Radcliffe/sparse-valuations"
+url: "https://aixiv.online/abs/2612.02954"
 license: CC-BY-4.0
 keywords:
   - p-adic valuations
   - nonzero digits
   - Subspace Theorem
   - number theory
+date-released: 2026-12-08
+version: "1"
+identifiers:
+  - type: other
+    value: "aiXiv:2612.02954"
