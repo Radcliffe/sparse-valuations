@@ -1,0 +1,11 @@
+{
+  "source": "sparse-valuations-revised.tex",
+  "primary_category": "math.NT",
+  "repo_url": "https://github.com/Radcliffe/sparse-valuations",
+  "ai_contribution": "ai-authored",
+  "ai_statement": "The article was entirely written by AI.",
+  "ai_models": "OpenAI GPT-6 Astra, Claude Opus, Claude Fable",
+  "process_summary": "An initial proof generated using OpenAI was brought to Claude for independent reproduction and development. A later Claude session revised the manuscript for accuracy, clarity, organization, and style. The Codex session reviewed the mathematics and supplied references, discussed possible applications of subsequently announced results, and performed the final source and PDF review. The submitted proof uses the cited Evertse–Ferretti theorem; it does not depend on those subsequently announced results. Available session metadata identifies gpt-6-astra, claude-opus-5-5, and claude-fable-5-2. The whole available research sessions are attached to the aiXiv record, with privacy redactions; an empty session containing only a /clear command is excluded.",
+  "verification_notes": "The final AI review checked the Evertse–Ferretti specialization, the truncation and height estimates, exponent discretization, the revised counting lemma, effectiveness of the constants, and the power and factorial corollaries against the supplied references. Numerical examples and constants were checked. The LaTeX compiled without warnings or unresolved references, and all 16 PDF pages were visually inspected. These are AI review and build checks, not a formal proof verification or a claim of independent human certification.",
+  "license": "CC BY 4.0"
+}

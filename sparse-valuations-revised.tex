@@ -1,0 +1,1004 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\nup}{\nu_p}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The p-adic valuation of integers with few nonzero digits},
+  pdfauthor={David G. Radcliffe}
+}
+
+\title{The $p$-adic valuation of integers with few nonzero digits}
+\author{David G. Radcliffe}
+\thanks{AI disclosure: This text was written using OpenAI GPT-6 Astra and
+Claude Opus.}
+\date{}
+
+\begin{document}
+\begin{abstract}
+Let $p$ be a prime dividing $b\ge2$, and let $N$ be a positive integer, not
+divisible by $b$, with $m$ nonzero base-$b$ digits. We prove that
+$\log(2+\nu_p(N))\ll_b m\log\log(m+3)/\log(m+2)$, with an effective
+constant. The proof combines the interval version of the quantitative
+Subspace Theorem, due to Evertse and Ferretti, with an elementary estimate
+for digit truncations. As consequences we obtain effective lower bounds of
+order $\log n\log\log n/\log\log\log n$ for the number of nonzero
+base-$b$ digits of $a^n$ and of $n!$, under explicit conditions on $a$ and
+$b$. The exposition is aimed at readers who are not specialists in
+Diophantine approximation.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For integers $A\ge1$ and $b\ge2$, let $c_b(A)$ be the number of nonzero
+digits of $A$ in base $b$, and $s_b(A)$ their sum. Since
+$c_b(A)\le s_b(A)\le(b-1)\,c_b(A)$, lower bounds for $c_b$ and for $s_b$
+are equivalent up to a factor $b-1$. For a prime $q$, $\nu_q(A)$ is the
+exponent of the largest power of $q$ dividing $A$. Logarithms are natural
+unless a base is indicated. We write $X\ll_b Y$, or $Y\gg_b X$, if
+$X\le CY$ for a constant $C>0$ depending only on $b$. All such constants
+in this paper are \emph{effective}: the proofs give a way to compute them.
+
+\subsection{Results}
+Our main result bounds the $p$-adic valuation of an integer in terms of
+its number of nonzero digits.
+
+\begin{theorem}\label{thm:main}
+Let $b\ge2$ be an integer, $p$ a prime dividing $b$, and $N$ a positive
+integer not divisible by $b$. If $m=c_b(N)$, then
+\[
+\log\bigl(2+\nup(N)\bigr)\ll_b\frac{m\log\log(m+3)}{\log(m+2)} .
+\]
+\end{theorem}
+
+The shifts by $2$ and $3$ only serve to make both sides defined and
+positive for all $m\ge1$. The condition $b\nmid N$, which says that the
+units digit of $N$ is nonzero, cannot be dropped: $N=b^k$ has one nonzero
+digit and arbitrarily large valuation. For a prime-power base $b=p^e$
+the theorem is trivial, since then $b\nmid N$ means $\nup(N)<e$. Its
+content lies in bases with at least two prime divisors. There, an
+elementary argument (Lemma~\ref{lem:trunc}) gives
+$\log(2+\nup(N))\ll_b m$, and Theorem~\ref{thm:main} improves this by a
+factor of order $\log m/\log\log m$.
+
+Under the hypotheses of the following corollaries, removing trailing
+zeros from $a^n$ and from $n!$ leaves integers with a large valuation at
+some prime dividing $b$. Theorem~\ref{thm:main} then forces many nonzero
+digits.
+
+\begin{corollary}[powers]\label{cor:pow}
+Let $a,b\ge2$ be integers, and suppose that the ratios
+$\nu_q(a)/\nu_q(b)$, for primes $q\mid b$, are not all equal. Then
+\[
+c_b(a^n)\gg_b\frac{\log n\,\log\log n}{\log\log\log n}\qquad(n\ge n_0(b)).
+\]
+The implied constant and $n_0(b)$ are effective and do not depend on $a$.
+\end{corollary}
+
+\begin{corollary}[factorials]\label{cor:fact}
+Let $b\ge2$ be an integer such that the numbers $\nu_q(b)(q-1)$, for
+primes $q\mid b$, are not all equal. Then
+\[
+c_b(n!)\gg_b\frac{\log n\,\log\log n}{\log\log\log n}\qquad(n\ge n_0(b)),
+\]
+with an effective implied constant and $n_0(b)$.
+\end{corollary}
+
+For example, Corollary~\ref{cor:pow} applies to $(a,b)=(2,10)$, where the
+ratios are $1$ and $0$. Corollary~\ref{cor:fact} applies to $b=10$ (the
+numbers are $1$ and $4$), $b=6$ ($1$ and $2$) and $b=21$ ($2$ and $6$),
+but not to prime powers or to $b=12$ ($2$ and $2$).
+
+\subsection{Earlier work on powers}
+Sierpi\'nski \cite[Problem~209]{Sie} asked for a proof that
+$s_{10}(2^n)\to\infty$. The solution presented there, due to A.~Schinzel,
+already implies a lower bound of order $\log n$. Senge and Straus
+\cite[Theorem~3]{SS} proved that $c_b(a^n)\to\infty$ if and only if
+$\log a/\log b$ is irrational, but their argument gives no effective rate. Stewart
+\cite[Theorem~2]{Ste} used Baker's theory of linear forms in logarithms to
+prove that if $\log a/\log b$ is irrational, then
+\[
+c_b(a^n)>\frac{\log n}{\log\log n+C}-1\qquad(n>4),
+\]
+where $C$ is effectively computable from $a$ and $b$. This is a special
+case of his result for linear recurrence sequences with a dominant root,
+which Luca \cite[Theorem~1]{Luc00} subsequently generalized.
+
+Radcliffe \cite{Rad16,Rad25} gave elementary proofs of logarithmic
+bounds, using divisibility by large powers of the primes dividing $b$.
+Suppose $2\le a<b$, $a\mid b$, $b\nmid N$ and $a^n\mid N$. Then
+$c_b(N)>C\log n$ for every $C<1/\log(\log b/\log a)$ and all large $n$.
+Consequently $c_b(a^n)\gg_{a,b}\log n$ whenever $\log d/\log b$ is
+irrational, where $d=\prod_{q\mid b}q^{\nu_q(a)}$ is the part of $a$
+composed of primes dividing $b$. In particular $c_{10}(2^n)\ge\log_4n$
+for $n>1$ \cite[Corollary~1]{Rad25}.
+
+Corollary~\ref{cor:pow} has the same hypothesis. Indeed, the ratios
+$\nu_q(a)/\nu_q(b)$ are all equal precisely when $d^u=b^w$ for some
+integers $u\ge1$ and $w\ge0$, that is, when $\log d/\log b$ is rational.
+So Corollary~\ref{cor:pow} improves Radcliffe's bound by a
+factor $\log\log n/\log\log\log n$. It improves Stewart's bound by a
+factor $(\log\log n)^2/\log\log\log n$, but under a stronger hypothesis:
+if $a^u=b^w$ then all the ratios equal $w/u$, while for $(a,b)=(3,10)$ or
+$(30,10)$ the ratios are all equal although $\log a/\log b$ is
+irrational. In both examples, removing the trailing zeros of $a^n$ leaves
+$3^n$, which is coprime to $10$. Our method then gives nothing, and
+Stewart's theorem still supplies the bound above.
+
+\subsection{Earlier work on factorials and least common multiples}
+Erd\H{o}s observed that $n!$ is a sum of two powers of $2$ only if
+$n\le4$ (see \cite[p.~262]{Guy}). Luca \cite{Luc02} proved that
+\[
+\bigl(c_b(n!)+1\bigr)\log b+\log c_b(n!)\ge\log(n+1),
+\]
+so $c_b(n!)\gg_b\log n$. His argument uses the fact that $b^k-1$ divides
+$n!$ when $b^k-1\le n$. Results of Stolarsky \cite[Theorem~2.1]{Sto}
+(with $e=1$ in his notation) and of Balog and Dartyge
+\cite[Lemma~4]{BD} give digit-sum versions of this idea, and yield
+$s_b(n!)\gg_b\log n$ and $s_b(\Lambda_n)\gg_b\log n$, where
+$\Lambda_n=\operatorname{lcm}(1,\dots,n)$ (see \cite{Rad25}). Sanna
+\cite{San} improved these bounds to
+\[
+s_b(n!)\gg_b\log n\,\log\log\log n,\qquad
+s_b(\Lambda_n)\gg_b\log n\,\log\log\log n\qquad(n\ge16),
+\]
+and the same bounds follow for $c_b$.
+
+For the bases $b$ that satisfy its hypothesis,
+Corollary~\ref{cor:fact} improves Sanna's bound for $n!$ by a factor
+$\log\log n/(\log\log\log n)^2$. For bases to which it does not apply,
+such as prime powers and $b=12$, Sanna's bound remains the strongest
+cited here. Our method does not improve Sanna's bound for $\Lambda_n$:
+after the trailing zeros of $\Lambda_n$ are removed, the valuations that
+remain are at most of order $\log n$ (see Remark~\ref{rem:lcm}).
+
+\subsection{Method and organisation}
+The proof of Theorem~\ref{thm:main} has two ingredients. The first is
+the elementary estimate for the growth of successive digit truncations
+that underlies \cite{Rad16,Rad25}. The second is the interval result of
+Evertse and Ferretti \cite{EF}, a refinement of the quantitative Subspace
+Theorem of Evertse and Schlickewei \cite{ES}. Quantitative Subspace
+Theorems have been applied to digit problems before, notably to the
+complexity of $b$-ary expansions of algebraic numbers; see Bugeaud's
+survey \cite{Bug}.
+
+Section~\ref{sec:trunc} proves the elementary estimate and outlines the
+rest of the argument. Section~\ref{sec:background} explains the
+background on absolute values, heights and the Subspace Theorem. The
+proof of Theorem~\ref{thm:main} occupies
+Sections~\ref{sec:points}--\ref{sec:counting}, and
+Section~\ref{sec:consequences} proves the corollaries.
+
+\section{Truncations, the elementary bound, and an outline}
+\label{sec:trunc}
+
+Throughout Sections \ref{sec:trunc}--\ref{sec:counting} we fix $b$, $p$
+and $N$ as in Theorem~\ref{thm:main}, and write
+\[
+N=\sum_{i=1}^m d_ib^{k_i},\qquad 0=k_1<k_2<\dots<k_m,\qquad
+d_i\in\{1,\dots,b-1\}.
+\]
+We also put
+\[
+V:=\nup(N),\qquad e:=\nup(b)\ge1,\qquad
+\lambda:=\frac{\log b}{\log p^e}\ge1 ,
+\]
+so that
+\begin{equation}\label{eq:lambda}
+p^{e}=b^{1/\lambda}.
+\end{equation}
+For example, if $b=10$ then $\lambda=\log_210\approx3.32$ for $p=2$ and
+$\lambda=\log_510\approx1.43$ for $p=5$. For $1\le j\le m$ let
+\[
+N_j:=\sum_{i=1}^jd_ib^{k_i},\qquad \kappa_j:=k_j+1 .
+\]
+So $N_j$ is the \emph{truncation} of $N$ formed by its lowest $j$ nonzero
+digits, and $\kappa_j$ is the number of base-$b$ digits of $N_j$,
+counting zeros. Note that $\kappa_1=1$ and $N_m=N$.
+
+\subsection{The elementary bound}
+The basic observation is that if $N$ is divisible by a high power of
+$p$, then so is each truncation $N_j$, up to the power of $p$ dividing
+the next term $b^{k_{j+1}}$. But a positive integer is not divisible by a
+power of $p$ larger than itself. So the next nonzero digit cannot be too
+far above the previous one.
+
+\begin{lemma}\label{lem:trunc}
+Let $t$ be the least $j<m$ with $ek_{j+1}>V$, or $t=m$ if there is no such
+$j$.
+\begin{enumerate}
+\item[(i)] For $1\le j<t$ we have $\nup(N_j)\ge ek_{j+1}$ and
+$\kappa_{j+1}<\lambda\kappa_j+1\le(\lambda+1)\kappa_j$.
+\item[(ii)] $V<\kappa_t\log_pb$.
+\end{enumerate}
+\end{lemma}
+
+The index $t$ marks the first point at which the next nonzero digit is so
+high that it no longer constrains the valuation.
+
+\begin{proof}
+Each digit is at most $b-1$, so for all $j$
+\begin{equation}\label{eq:size}
+N_j\le(b-1)\sum_{k=0}^{k_j}b^k<b^{\kappa_j}.
+\end{equation}
+For $j<m$, every term of $N-N_j$ is divisible by $b^{k_{j+1}}$, hence by
+$p^{ek_{j+1}}$. Since $N_j=N-(N-N_j)$, it follows that
+\begin{equation}\label{eq:minval}
+\nup(N_j)\ge\min(V,\,ek_{j+1})\qquad(j<m).
+\end{equation}
+
+(i) Let $j<t$. Then $ek_{j+1}\le V$ by the definition of $t$, so
+\eqref{eq:minval} gives $\nup(N_j)\ge ek_{j+1}$. With \eqref{eq:size}
+and \eqref{eq:lambda},
+\[
+b^{k_{j+1}/\lambda}=p^{ek_{j+1}}\le N_j<b^{\kappa_j}.
+\]
+Hence $k_{j+1}<\lambda\kappa_j$, that is,
+$\kappa_{j+1}<\lambda\kappa_j+1$. This is at most $(\lambda+1)\kappa_j$
+because $\kappa_j\ge1$.
+
+(ii) If $t<m$ then $ek_{t+1}>V$, so $p^V\mid N_t$ by \eqref{eq:minval}.
+If $t=m$ then $N_t=N$. In both cases $p^V\le N_t<b^{\kappa_t}$.
+\end{proof}
+
+Iterating (i) from $\kappa_1=1$ gives $\kappa_t\le(\lambda+1)^{t-1}$,
+and then (ii) gives
+\begin{equation}\label{eq:elem}
+V<(\lambda+1)^{m-1}\log_pb .
+\end{equation}
+This is the elementary bound $\log(2+V)\ll_b m$.
+
+\begin{example}\label{ex:9003008}
+Take $b=10$ and $p=2$, so $e=1$ and $\lambda\approx3.32$. The number
+\[
+N=9003008=9\cdot10^6+3\cdot10^3+8=2^{13}\cdot1099
+\]
+has $m=3$, $(k_1,k_2,k_3)=(0,3,6)$, $V=13$ and $t=3$. Its truncations
+$N_1=8=2^3$ and $N_2=3008=2^6\cdot47$ are divisible by $2^{k_2}$ and
+$2^{k_3}$, as part (i) predicts. Conversely, $2^{k_2}\mid N_1<10$ forces
+$k_2\le3$, and $2^{k_3}\mid N_2<10^4$ forces $k_3\le13$. The positions of
+the nonzero digits can grow at most geometrically.
+\end{example}
+
+\subsection{Why the elementary bound can be improved}
+For large $V$, if $\log V$ is of order $m$, the ratio
+$\kappa_{j+1}/\kappa_j$ must exceed some fixed $\rho>1$ at a positive
+proportion of the steps before $t$. Each
+such step is a numerical coincidence: the integer $N_j$, a sum of a few
+terms $d_ib^{k_i}$ of total size about $X=b^{\kappa_j}$, is divisible by
+the power $p^{ek_{j+1}}=b^{k_{j+1}/\lambda}$, which is roughly
+$X^{\rho/\lambda}$ or more. A ``random'' integer is divisible by a given
+integer $Y$ with probability $1/Y$, so such coincidences should be rare.
+The Subspace Theorem makes this heuristic rigorous, in a weak but
+sufficient form.
+
+In more detail, fix a window length $n\ge2$ and consider a window of
+indices $s<s+1<\dots<j<t$, where $s=j-n+1$. Call the window \emph{good} if
+the positions grow a lot across it, namely $\kappa_j$ is at least a
+suitable constant multiple of $\kappa_s$. For a good window we split
+\[
+N_j=\underbrace{N_s}_{\text{small}}+d_{s+1}b^{k_{s+1}}+\dots+d_jb^{k_j},
+\]
+a sum of $n$ positive integers $x_1,\dots,x_n$. The terms
+$x_2,\dots,x_n$ are digits times powers of $b$, and $x_1=N_s$ is much
+smaller than $N_j$. Yet the sum is divisible by an unusually large power
+of $p$. This makes the vector $x=(x_1,\dots,x_n)$ a solution of a
+Subspace Theorem inequality (Lemma~\ref{lem:point}).
+
+The interval result of Evertse and Ferretti (Theorem~\ref{thm:EF}) says
+that, apart from a bounded initial range, the heights of such solutions
+are very sparse: after taking logarithms twice, they lie in a union of
+at most $M$ intervals, each of length $O_b(\log n)$, where $M$ depends
+only on $b$, $p$ and $n$. For our vectors, $\log_b H(x)$ lies between
+$\kappa_j/2$ and $\kappa_j$, so $\log\log_b H(x)$ differs from
+$\log\kappa_j$ by less than $\log2$. Thus, outside a bounded initial
+range, the ends of good windows have $\log\kappa_j$ in a set of total
+length $O_b(M\log n)$, while across a
+window that is not good, $\log\kappa_j$ increases by at most a constant.
+As there are about $m/n$ disjoint windows, we obtain
+\[
+\log V\ll_b \frac{m}{n}+M\log n .
+\]
+Since $M=\exp(O_b(n\log n))$, we can take $n$ of order
+$\log m/\log\log m$ while keeping $M\le\sqrt m$, and the theorem follows.
+
+Two technical points complicate this outline. First, the Subspace
+Theorem applies to a fixed system of inequalities, while our vectors
+satisfy inequalities that vary with $N$ and $j$. We handle this by
+sorting the vectors into finitely many systems (Lemma~\ref{lem:mahler}).
+This step is the source of the factor $\exp(O_b(n\log n))$ in $M$, and
+hence of the factor $\log\log m$ in the theorem. Second, good windows
+may overlap, so the counting needs some care (Lemma~\ref{lem:count}).
+
+\section{Background: absolute values, heights and the Subspace Theorem}
+\label{sec:background}
+
+\subsection{Absolute values and the product formula}
+The \emph{places} of $\Q$ are the symbol $\infty$ and the primes. For
+$x\in\Q$ we write $|x|_\infty$ for the usual absolute value, and for a
+prime $q$ we put
+\[
+|x|_q:=q^{-\nu_q(x)}\quad(x\ne0),\qquad |0|_q:=0 ,
+\]
+where $\nu_q(y/z):=\nu_q(|y|)-\nu_q(|z|)$ for nonzero integers $y,z$. Thus an
+integer is \emph{$q$-adically small} when it is divisible by a high power
+of $q$. For example, $|9003008|_2=2^{-13}$. The $q$-adic absolute value
+satisfies the ultrametric inequality
+\begin{equation}\label{eq:ultra}
+|x+y|_q\le\max\bigl(|x|_q,|y|_q\bigr),
+\end{equation}
+which for integers says that $q^k\mid x$ and $q^k\mid y$ imply
+$q^k\mid x+y$. Factorising $x\ne0$ into primes gives the \emph{product
+formula}
+\begin{equation}\label{eq:product}
+\prod_{v}|x|_v=1\qquad(x\in\Q,\ x\ne0),
+\end{equation}
+where $v$ runs over all places. For instance,
+$|12|_\infty\,|12|_2\,|12|_3=12\cdot\frac14\cdot\frac13=1$.
+
+Let
+\[
+S:=\{\infty\}\cup\{q \text{ prime}: q\mid b\},\qquad \sigma:=\#S .
+\]
+Since $|b^k|_v=1$ for every place $v\notin S$, \eqref{eq:product} gives
+\begin{equation}\label{eq:Sunit}
+\prod_{v\in S}|b^k|_v=1 .
+\end{equation}
+
+\subsection{Heights}
+For a vector $x=(x_1,\dots,x_n)\in\Q^n\setminus\{0\}$ and a place $v$ put
+\[
+\|x\|_v:=\max_{1\le i\le n}|x_i|_v,\qquad H(x):=\prod_v\|x\|_v .
+\]
+By \eqref{eq:product}, $H(\mu x)=H(x)$ for every nonzero $\mu\in\Q$, so
+$H$ measures the size of the line through $x$ rather than of $x$ itself.
+If $x$ is an integer vector and $g=\gcd(x_1,\dots,x_n)$, then
+$\|x\|_q=q^{-\nu_q(g)}\le1$ for every prime $q$. The product of these
+norms over all primes is $1/g$, and therefore
+\begin{equation}\label{eq:heightZ}
+H(x)=\frac{\|x\|_\infty}{\gcd(x_1,\dots,x_n)}\qquad(x\in\Z^n\setminus\{0\}).
+\end{equation}
+
+\subsection{The Subspace Theorem}
+A \emph{linear form} is an expression $L(X)=a_1X_1+\dots+a_nX_n$.
+Schmidt's Subspace Theorem \cite{Schm} says, roughly, that integer
+vectors at which a product of $n$ independent linear forms is
+unexpectedly small must lie in finitely many proper subspaces of $\Q^n$.
+The simplest case, with $n=2$ and the forms $X_1-\alpha X_2$ and $X_2$
+for a real algebraic irrational $\alpha$, gives Roth's theorem: for each
+$\varepsilon>0$, the inequality
+$|\alpha-x_1/x_2|<x_2^{-2-\varepsilon}$ has only finitely many reduced
+rational solutions $x_1/x_2$ with $x_2>0$.
+Schlickewei \cite{Sch77} allowed $q$-adic absolute values as
+well. This is the version we need, because the smallness of our sums is
+$p$-adic.
+
+To state the result we use, fix for each place $v\in S$ a set of $n$
+linearly independent linear forms $L^{(v)}_1,\dots,L^{(v)}_n$. For each
+$v$ and $i$ the ratio $|L^{(v)}_i(x)|_v/\|x\|_v$ measures how small
+$L^{(v)}_i(x)$ is at the place $v$, compared with $x$ itself. One fixes
+\emph{exponents} $d_{iv}\le0$ prescribing how small each ratio must be,
+as a power of the height. What matters is the total amount of smallness
+$\sum_{v,i}d_{iv}$, and a total of $-n$ is available for free. Indeed,
+take all the forms to be coordinates and all the $x_i$ to be powers of
+$b$. Then the numerators multiply to $1$ by \eqref{eq:Sunit}, while the
+denominators multiply to $H(x)^n$. The theorem says that asking for
+slightly more, a total of $-n-\varepsilon$, forces strong restrictions
+on the solutions. It is the case of the number field $\Q$ in
+\cite[Corollary~1.3]{EF}.
+
+\begin{theorem}[Evertse--Ferretti]\label{thm:EF}
+Let $S$ be a finite set of places of $\Q$ and $n\ge 2$. For each $v\in S$
+let $L^{(v)}_1,\dots,L^{(v)}_n$ be linearly independent forms taken from
+the set $\{X_1,\dots,X_n,\,X_1+\dots+X_n\}$. Let $d_{iv}\le 0$ be reals
+with
+\[
+\sum_{v\in S}\sum_{i=1}^n d_{iv}=-n-\varepsilon,\qquad 0<\varepsilon\le1,
+\]
+and put
+\[
+m':=10^6\,2^{2n}n^{12}\varepsilon^{-2}\log(6n\varepsilon^{-1}),\qquad
+\omega':=2n\varepsilon^{-1}\log 6n .
+\]
+Then there exist reals
+$n^{n/\varepsilon}\le H_1<\dots<H_{\lfloor m'\rfloor}$ and a subspace
+\[
+T=\Bigl\{x\in\Q^n:\ \sum_{i\in I_r}x_i=0\ \ (r=1,\dots,\rho)\Bigr\},
+\]
+where $\rho\ge1$ and the sets $I_1,\dots,I_\rho\subset\{1,\dots,n\}$ are
+nonempty and pairwise disjoint, such that every solution
+$x\in\Q^n\setminus\{0\}$ of the system
+\begin{equation}\label{eq:system}
+\frac{|L^{(v)}_i(x)|_v}{\|x\|_v}\le H(x)^{d_{iv}}\qquad(v\in S,\ 1\le i\le n)
+\end{equation}
+satisfies either $x\in T$ or
+\[
+H(x)\in\bigl[1,n^{n/\varepsilon}\bigr)\cup\bigcup_{h=1}^{\lfloor m'\rfloor}
+\bigl[H_h,H_h^{\omega'}\bigr).
+\]
+\end{theorem}
+
+The description of $T$ is slightly more precise than the one in the
+statement of \cite[Corollary~1.3]{EF}. That corollary is deduced from
+\cite[Theorem~1.2]{EF}, whose exceptional subspace is proper, so
+$\rho\ge1$; and the sets $I_r$ are nonempty by \cite[Lemma~15.3]{EF}.
+
+We use three features of Theorem~\ref{thm:EF}. First, $T$ contains no
+vector with all coordinates positive, because a sum of positive numbers
+over a nonempty set $I_r$ does not vanish. Second, the heights of the
+solutions outside $T$ are sparse: apart from the small heights
+$H(x)<n^{n/\varepsilon}$, the numbers $\log\log H(x)$ lie in at most $m'$
+intervals $[\log\log H_h,\ \log\log H_h+\log\omega')$, each of length
+$\log\omega'=O(\log n)$ for fixed $\varepsilon$. Third, the endpoints
+$H_h$ cannot be computed from the proof in \cite{EF}, but we never need
+them. Only the number and the length of these intervals enter our
+argument, and these are explicit. This is why Theorem~\ref{thm:main} is
+effective.
+
+\section{Vectors for the Subspace Theorem}\label{sec:points}
+
+From now until the end of Section~\ref{sec:counting}, $n\ge2$ is a fixed
+integer, the window length. (It is unrelated to the exponent $n$ of the
+Introduction.) We put
+\[
+\varepsilon:=\frac{1}{2\lambda}\in\bigl(0,\tfrac12\bigr],
+\]
+and we let $t$ be the index defined in Lemma~\ref{lem:trunc}.
+
+\begin{definition}\label{def:good}
+An index $j$ is \emph{good} if $n\le j<t$ and, with $s:=j-n+1$,
+\begin{equation}\label{eq:good}
+\kappa_j\ge4\lambda\max(\kappa_s,\,n).
+\end{equation}
+For good $j$ define the vector
+\[
+x=x^{(j)}:=\bigl(N_s,\ d_{s+1}b^{k_{s+1}},\ \dots,\ d_jb^{k_j}\bigr)
+\in\Z_{>0}^n .
+\]
+\end{definition}
+
+Thus $x^{(j)}$ splits $N_j=x_1+\dots+x_n$ into the truncation $N_s$ and
+the $n-1$ nonzero digits above it. Condition \eqref{eq:good} says that
+the window from $s$ to $j$ is one of fast growth: $N_j$ has at least
+$4\lambda$ times as many digits as $N_s$. We shall use \eqref{eq:good}
+through its consequences
+\begin{equation}\label{eq:good2}
+\kappa_s+n\le\frac{\kappa_j}{2\lambda},\qquad
+\kappa_s\le\frac{\kappa_j}4,\qquad\kappa_j\ge8 .
+\end{equation}
+
+We use the following linear forms, which are of the type allowed in
+Theorem~\ref{thm:EF} and are linearly independent at each place:
+\begin{itemize}
+\item at every $v\in S$ other than $p$: the coordinates
+$X_1,X_2,\dots,X_n$;
+\item at $v=p$: the sum $X_1+\dots+X_n$, together with
+$X_2,\dots,X_n$.
+\end{itemize}
+The sum form at $p$ detects the divisibility of $N_j$ by a large power
+of $p$, since its value at $x^{(j)}$ is $N_j$.
+
+\begin{lemma}\label{lem:point}
+Let $j$ be good and $x=x^{(j)}$. Then:
+\begin{enumerate}
+\item[(i)] $b^{\kappa_j/2}<H(x)<b^{\kappa_j}$;
+\item[(ii)] $\displaystyle\sum_{v\in S}\sum_{i=1}^n
+\log\frac{|L^{(v)}_i(x)|_v}{\|x\|_v}\le-(n+\varepsilon)\log H(x)$.
+\end{enumerate}
+\end{lemma}
+
+Part (ii) says that $x$ beats the amount of smallness that comes for free
+by a margin $\varepsilon$.
+
+\begin{proof}
+(i) By \eqref{eq:size} and $s<j$ we have
+$x_1=N_s<b^{\kappa_s}\le b^{k_j}$. Also $x_i<b^{k_j}$ for $1<i<n$, while
+$b^{k_j}\le x_n<b^{\kappa_j}$. So $\|x\|_\infty=x_n$, and
+\eqref{eq:heightZ} gives $H(x)=x_n/g$, where $g$ is the gcd of the
+coordinates. Hence $H(x)<b^{\kappa_j}$. On the other hand, $g$ divides
+$x_1$, so $g<b^{\kappa_s}$, and by \eqref{eq:good2}
+\[
+H(x)>b^{\kappa_j-1-\kappa_s}\ge b^{3\kappa_j/4-1}\ge b^{\kappa_j/2}.
+\]
+
+(ii) Splitting each logarithm into numerator and denominator, the left
+side equals
+\[
+\log\Pi-n\sum_{v\in S}\log\|x\|_v,
+\qquad
+\Pi:=\prod_{v\in S}\prod_{i=1}^n|L^{(v)}_i(x)|_v .
+\]
+Since $x\in\Z^n$, we have $\|x\|_q\le1$ for every prime $q\notin S$, so
+$\prod_{v\in S}\|x\|_v\ge H(x)$. It therefore suffices to show that
+$\Pi<H(x)^{-\varepsilon}$. The factors of $\Pi$ are the numbers
+$|x_i|_v$ for all $v\in S$ and all $i$, except that $|x_1|_p$ is replaced
+by $|N_j|_p$. Hence
+\[
+\Pi=|N_j|_p\cdot\Bigl(\prod_{v\in S\setminus\{p\}}|x_1|_v\Bigr)\cdot
+\prod_{i=2}^{n}\ \prod_{v\in S}|x_i|_v .
+\]
+We bound the three factors separately.
+\begin{itemize}
+\item By Lemma~\ref{lem:trunc}(i), which applies since $j<t$, we have
+$\nup(N_j)\ge ek_{j+1}\ge e\kappa_j$. So
+$|N_j|_p\le p^{-e\kappa_j}=b^{-\kappa_j/\lambda}$ by \eqref{eq:lambda}.
+\item Since $|x_1|_q\le1$ for every prime $q$, the second factor is at
+most $|x_1|_\infty=N_s<b^{\kappa_s}$.
+\item For $i\ge2$ we have $x_i=d\,b^k$ for a digit $d$ and some $k\ge0$.
+By \eqref{eq:Sunit}, and since $|d|_q\le1$ for primes $q$,
+\[
+\prod_{v\in S}|x_i|_v=\prod_{v\in S}|d|_v\le d<b .
+\]
+The powers of $b$ cancel completely. This is the key point.
+\end{itemize}
+Multiplying the three bounds and using \eqref{eq:good2} and part (i),
+\[
+\log_b\Pi<-\frac{\kappa_j}{\lambda}+\kappa_s+(n-1)
+<-\frac{\kappa_j}{2\lambda}=-\varepsilon\kappa_j<-\varepsilon\log_bH(x).
+\qedhere
+\]
+\end{proof}
+
+\section{From the Subspace Theorem to a sparse set}\label{sec:sparse}
+
+Theorem~\ref{thm:EF} concerns a \emph{fixed} system \eqref{eq:system},
+with the exponents $d_{iv}$ chosen in advance. Lemma~\ref{lem:point}
+bounds only the \emph{sum} of the exponents for each vector, and the way
+this sum is shared among the places and forms varies from vector to
+vector. Following Mahler (cf.\ \cite[\S21]{ES}), we round each vector's
+exponents to a coarse grid, so that only finitely many systems arise.
+
+\begin{lemma}[finitely many systems]\label{lem:mahler}
+There is a set $\mathcal D$, depending only on $b$, $p$ and $n$, of at
+most $(7\lambda\sigma n^2)^{n\sigma}$ exponent tuples
+$(d_{iv})_{v\in S,\,1\le i\le n}$, each with
+\[
+d_{iv}\le0\quad\text{for all }v,i,\qquad
+\sum_{v\in S}\sum_{i=1}^nd_{iv}=-n-\frac\varepsilon2,
+\]
+such that for every good $j$ the vector $x^{(j)}$ is a solution of the
+system \eqref{eq:system} for some $(d_{iv})\in\mathcal D$.
+\end{lemma}
+
+\begin{proof}
+Let $\gamma:=\varepsilon/(2n\sigma)$ be the grid spacing, and let
+$\mathcal G$ be the set of tuples $(d^*_{iv})$ with all entries in
+$\gamma\Z\cap[-(n+1),0]$ and with total
+$\Sigma^*:=\sum_{v,i}d^*_{iv}\le-n-\varepsilon/2$. For such a tuple put
+\[
+d_{iv}:=\rho\,d^*_{iv},\qquad
+\rho:=\frac{n+\varepsilon/2}{-\Sigma^*}\in(0,1].
+\]
+The scaled tuple has total exactly $-n-\varepsilon/2$, and
+$d^*_{iv}\le d_{iv}\le0$. Let $\mathcal D$ be the set of all these
+scaled tuples. Each entry of a tuple in $\mathcal G$ takes at most
+\[
+\frac{n+1}{\gamma}+1=4\lambda\sigma n(n+1)+1\le7\lambda\sigma n^2
+\]
+values (the inequality uses $n\ge2$ and $\lambda\sigma\ge1$), and there
+are $n\sigma$ entries. This gives the bound on $\#\mathcal D$.
+
+Now fix a good $j$, write $x=x^{(j)}$, and define the actual exponents
+\[
+a_{iv}:=\frac{\log\bigl(|L^{(v)}_i(x)|_v/\|x\|_v\bigr)}{\log H(x)} .
+\]
+These are finite, because no form vanishes at $x$ (all coordinates and
+their sum are positive) and $H(x)>1$ by Lemma~\ref{lem:point}(i). By
+definition, $x$ solves \eqref{eq:system} with the exponents $a_{iv}$,
+and hence with any larger exponents. We have $a_{iv}\le0$: at $\infty$
+the forms are coordinates, and at a prime $v$ the ultrametric inequality
+\eqref{eq:ultra} gives $|L^{(v)}_i(x)|_v\le\|x\|_v$ even for the sum
+form. Moreover, by Lemma~\ref{lem:point}(ii),
+\begin{equation}\label{eq:asum}
+\sum_{v,i}a_{iv}\le-n-\varepsilon .
+\end{equation}
+
+Clip each $a_{iv}$ from below at $-(n+1)$ and round the result up to
+the grid:
+\[
+d^*_{iv}:=\gamma\,\Bigl\lceil\frac{\max(a_{iv},\,-(n+1))}{\gamma}
+\Bigr\rceil ,
+\qquad\text{so that}\qquad
+a_{iv}\le d^*_{iv}\in\gamma\Z\cap[-(n+1),0].
+\]
+We claim that $(d^*_{iv})\in\mathcal G$. If some $a_{iv}$ is less than
+$-(n+1)$, then the corresponding entry $d^*_{iv}$ is less than
+$-(n+1)+\gamma$, and all other entries are at most $0$, so
+$\Sigma^*<-(n+1)+\gamma\le-n-\varepsilon/2$. Otherwise each of the
+$n\sigma$ entries was increased by less than $\gamma$, so by
+\eqref{eq:asum}
+\[
+\Sigma^*<\sum_{v,i}a_{iv}+n\sigma\gamma\le-n-\varepsilon+\frac\varepsilon2
+=-n-\frac\varepsilon2 .
+\]
+This proves the claim. Since $a_{iv}\le d^*_{iv}\le d_{iv}$, the vector
+$x$ solves \eqref{eq:system} with the scaled exponents
+$(d_{iv})\in\mathcal D$.
+\end{proof}
+
+We now apply Theorem~\ref{thm:EF} to each system in $\mathcal D$ and
+translate its conclusion into a statement about the numbers
+$\log\kappa_j$.
+
+\begin{lemma}\label{lem:U}
+Put
+\[
+\omega:=8\lambda n\log 6n,\qquad K_1:=8\lambda n\log_bn ,
+\]
+\[
+M:=(7\lambda\sigma n^2)^{n\sigma}\cdot10^6\,2^{2n}n^{12}(4\lambda)^2
+\log(24\lambda n).
+\]
+There is a set $U\subset\R$, depending only on $b$, $p$ and $n$, which
+is a union of at most $M$ intervals of length $\log(2\omega)$, such that
+every good $j$ satisfies
+\[
+\kappa_j<K_1\qquad\text{or}\qquad\log\kappa_j\in U .
+\]
+\end{lemma}
+
+\begin{proof}
+Apply Theorem~\ref{thm:EF}, with $\varepsilon/2=1/(4\lambda)$ in place of
+$\varepsilon$, to each system in $\mathcal D$. Then $\omega'=\omega$ and
+$m'=10^6\,2^{2n}n^{12}(4\lambda)^2\log(24\lambda n)$, so altogether we
+obtain at most $\#\mathcal D\cdot m'\le M$ intervals
+$[H_h,H_h^{\omega})$. For each of them put $\beta_h:=\log\log_bH_h$, and
+let $U$ be the union of the intervals
+$(\beta_h,\ \beta_h+\log(2\omega))$.
+
+Let $j$ be good and $x=x^{(j)}$. By Lemma~\ref{lem:mahler}, $x$ solves
+one of the systems, and $x\notin T$ because its coordinates are
+positive. Hence either $H(x)<n^{2n/\varepsilon}=n^{4\lambda n}$, or
+$H_h\le H(x)<H_h^{\omega}$ for one of the intervals above. By
+Lemma~\ref{lem:point}(i),
+\[
+\tfrac12\kappa_j<\log_bH(x)<\kappa_j .
+\]
+In the first case, $\kappa_j<2\log_bH(x)<8\lambda n\log_bn=K_1$. In the
+second case, taking logarithms twice gives
+$\beta_h\le\log\log_bH(x)<\beta_h+\log\omega$. Together with
+$\log\log_bH(x)<\log\kappa_j<\log\log_bH(x)+\log2$, this shows that
+$\log\kappa_j\in(\beta_h,\ \beta_h+\log(2\omega))\subset U$.
+\end{proof}
+
+\section{Counting, and the proof of Theorem~\ref{thm:main}}
+\label{sec:counting}
+
+Write $u_j:=\log\kappa_j$. By Lemma~\ref{lem:trunc}(i) the sequence
+$u_1=0<u_2<\dots<u_t$ increases by at most $\log(\lambda+1)$ per step.
+By Lemma~\ref{lem:U}, at a good index either $\kappa_j$ is small or
+$u_j$ lies in a set $U$ of bounded total length. At an index that is not
+good, $u$ grows slowly across the window ending there. The next lemma
+turns this into a bound for $u_t$. It is a purely combinatorial statement
+about sequences of real numbers.
+
+\begin{lemma}\label{lem:count}
+Let $J\ge1$ and $n\ge2$ be integers, and let $\theta,\eta,c_0,\ell,M$ be
+nonnegative reals. Suppose that
+\[
+0=u_1\le u_2\le\dots\le u_J,\qquad u_{j+1}-u_j\le\theta\quad(1\le j<J),
+\]
+and that $W\subset\R$ is a union of at most $M$ intervals of total length
+at most $\ell$. Assume that every index $j$ with $u_j>c_0$ and
+$u_j\notin W$ satisfies
+\begin{equation}\label{eq:slow}
+j\ge n\qquad\text{and}\qquad u_j-u_{j-n+1}\le\eta .
+\end{equation}
+Then
+\[
+u_J\le c_0+\ell+M\theta+\frac{(J-1)\eta}{n-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $W=I_1\cup\dots\cup I_k$ with intervals $I_i$ and $k\le M$. We walk
+down from the index $J$ as follows. From an index $j$ with $u_j>c_0$,
+\begin{itemize}
+\item \emph{jump} to $j-n+1$ if $u_j\notin W$, which is possible since
+then $j\ge n$ by \eqref{eq:slow};
+\item \emph{step} to $j-1$ if $u_j\in W$, which is possible since
+$u_1=0\le c_0$ implies $j\ge2$.
+\end{itemize}
+The walk stops at the first index $j_*$ it reaches with
+$u_{j_*}\le c_0$. So $u_J-c_0$ is at most the total decrease of $u$ along
+the walk, which we bound in three parts.
+
+\emph{Jumps.} Each jump decreases $u$ by at most $\eta$, by
+\eqref{eq:slow}, and lowers the index by $n-1$. So there are at most
+$(J-1)/(n-1)$ jumps, with total decrease at most $(J-1)\eta/(n-1)$.
+
+\emph{Steps inside an interval.} Consider the steps $j\to j-1$ for which
+some $I_i$ contains both $u_{j-1}$ and $u_j$. Then
+$[u_{j-1},u_j]\subset I_i$. As $u$ is nondecreasing, these segments
+overlap at most in endpoints, so their total length is at most $\ell$.
+
+\emph{Steps leaving an interval.} For every other step $j\to j-1$, choose
+$i$ with $u_j\in I_i$. Then $u_{j-1}\notin I_i$, so $j$ is the least
+index with $u_j\in I_i$. Thus different steps of this kind correspond to
+different intervals, and there are at most $M$ of them. Each decreases
+$u$ by at most $\theta$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Since $b$ has finitely many prime divisors, we may let the constants
+depend on $p$ as well as $b$. Put
+\[
+f(m):=\frac{m\log\log(m+3)}{\log(m+2)},\qquad\text{so that}\quad
+f(m)\ge\frac{\log\log4}{\log3}>\frac14
+\]
+for all $m\ge1$, since $\log\log(m+3)\ge\log\log4$ and
+$m+2\le3^m$.
+If $t=1$, then Lemma~\ref{lem:trunc}(ii) gives $V<\log_pb$, and the
+theorem holds because $f(m)>\frac14$. So assume $t\ge2$. Then
+$V\ge ek_2\ge1$ by the definition of $t$.
+
+\emph{Step 1: a bound for each $n$.} We apply Lemma~\ref{lem:count} to
+$u_j=\log\kappa_j$ for $1\le j\le J:=t-1$, with
+\[
+\theta:=\log(\lambda+1),\quad \eta:=\log(4\lambda),\quad W:=U,\quad
+\ell:=M\log(2\omega),\quad c_0:=\log K_0,
+\]
+where $U$, $M$, $\omega$, $K_1$ are as in Lemma~\ref{lem:U} and
+\[
+K_0:=\max\bigl(K_1,\ 4\lambda n,\ (\lambda+1)^{n-1}\bigr).
+\]
+The increments are at most $\theta$ by Lemma~\ref{lem:trunc}(i). To
+check the hypothesis \eqref{eq:slow}, let $j\le t-1$ with $\kappa_j>K_0$
+and $\log\kappa_j\notin U$. Since
+$(\lambda+1)^{n-1}<\kappa_j\le(\lambda+1)^{j-1}$, we have $j>n$. Since
+$\kappa_j>K_1$ and $\log\kappa_j\notin U$, Lemma~\ref{lem:U} shows that
+$j$ is not good. As $n\le j<t$ and $\kappa_j>4\lambda n$, the failure of
+\eqref{eq:good} means that $\kappa_j<4\lambda\kappa_s$ with $s=j-n+1$,
+that is, $u_j-u_{j-n+1}<\eta$. So Lemma~\ref{lem:count} applies, and with
+$J\le m$ it gives
+\[
+u_{t-1}\le\log K_0+M\log(2\omega)+M\theta+\frac{m\log(4\lambda)}{n-1}.
+\]
+By Lemma~\ref{lem:trunc}, $u_t\le u_{t-1}+\theta$ and
+$\log V<u_t+\log\log_pb$. Hence, for every $n\ge2$,
+\begin{equation}\label{eq:final}
+\log V<\log\log_pb+\log K_0+M\log\bigl(2\omega(\lambda+1)\bigr)
++\log(\lambda+1)+\frac{m\log(4\lambda)}{n-1}.
+\end{equation}
+
+\emph{Step 2: choosing $n$.} Since $\lambda\le\log_2b$ and
+$\sigma\le1+\log_2b$, the definitions of $M$, $K_0$ and $\omega$ show
+that there is an effective constant $C_b\ge1$ with
+\[
+\log M\le C_bn\log n,\qquad\log K_0\le C_bn,\qquad
+\log\bigl(2\omega(\lambda+1)\bigr)\le C_b\log n
+\]
+for all $n\ge2$.
+For $m\ge3$ put
+\[
+n:=\Bigl\lfloor\frac{\log m}{2C_b\log\log m}\Bigr\rfloor ,
+\]
+and choose an effective $m_0(b)$ so large that for $m\ge m_0(b)$ we have
+$2\le n\le\log m$ and $n\ge\log m/(4C_b\log\log m)$. For such $m$,
+\[
+\log M\le C_bn\log n\le C_b\cdot\frac{\log m}{2C_b\log\log m}\cdot
+\log\log m=\frac{\log m}{2},
+\]
+that is, $M\le m^{1/2}$. The terms of \eqref{eq:final} are then bounded
+as follows:
+\begin{itemize}
+\item $\log K_0\le C_bn\le C_b\log m$;
+\item $M\log\bigl(2\omega(\lambda+1)\bigr)\le C_bm^{1/2}\log\log m$;
+\item $\dfrac{m\log(4\lambda)}{n-1}\le\dfrac{2m\log(4\lambda)}{n}
+\le8C_b\log(4\lambda)\,\dfrac{m\log\log m}{\log m}$.
+\end{itemize}
+All of these, and the two remaining constant terms, are $\ll_b f(m)$.
+Since $V\ge1$ we have $\log(2+V)\le\log V+\log3$, and the theorem
+follows for $m\ge m_0(b)$.
+
+\emph{Step 3: small $m$.} For $m<m_0(b)$ the elementary bound
+\eqref{eq:elem} gives $\log(2+V)\ll_bm<m_0(b)<4m_0(b)f(m)$.
+\end{proof}
+
+\begin{remark}\label{rem:constants}
+The factor $\log\log m$ in Theorem~\ref{thm:main} comes only from
+Lemma~\ref{lem:mahler}: the number of systems is $\exp(O_b(n\log n))$,
+while each system contributes only $\exp(O_b(n))$ intervals. The
+constants are astronomically large. For $b=10$ and $p=2$ we have
+$M>10^{28}$ when $n=2$ and $M>10^{41}$ when $n\ge3$. With $n=2$ the
+bound \eqref{eq:final} is weaker than the elementary bound
+\eqref{eq:elem}, because $\log(4\lambda)>\log(\lambda+1)$. So in this
+case our displayed bound can improve on \eqref{eq:elem} only when
+$m>10^{41}$. This is only a necessary condition, not a sufficient
+threshold for improvement.
+\end{remark}
+
+\section{Proofs of the corollaries}\label{sec:consequences}
+
+In this section $n$ is again a positive integer variable, as in the
+Introduction, and we write $e_q:=\nu_q(b)$ for primes $q\mid b$.
+
+Theorem~\ref{thm:main} concerns integers not divisible by $b$. Any
+integer $A\ge1$ can be written uniquely as $A=b^rN$ with $b\nmid N$.
+Multiplying by $b^r$ only appends $r$ zeros, so $c_b(A)=c_b(N)$. Also
+$\nu_q(N)=\nu_q(A)-re_q\ge0$ for every prime $q\mid b$, and therefore
+\begin{equation}\label{eq:rbound}
+r\le\frac{\nu_q(A)}{e_q}\qquad\text{for every prime }q\mid b .
+\end{equation}
+
+Theorem~\ref{thm:main} bounds the valuation in terms of the number of
+digits. For the applications we invert it: a large valuation forces many
+digits.
+
+\begin{lemma}\label{lem:inverse}
+There are effective constants $L_0(b)$ and $c(b)>0$ with the following
+property. Let $N\ge1$ be an integer with $b\nmid N$, let $p\mid b$ be
+prime, and suppose that $\log(2+\nup(N))\ge L$ for some $L\ge L_0(b)$.
+Then
+\[
+c_b(N)\ge c(b)\,\frac{L\log L}{\log\log L}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $m=c_b(N)$, let $C=C(b)\ge1$ be the implied constant in
+Theorem~\ref{thm:main}, and let $f$ be as in the proof of that theorem,
+so that $L\le Cf(m)$. We take $L_0(b)$ large enough for the following
+estimates. If $m\ge L^2$, then $m\ge L\log L/\log\log L$ and we are done.
+Suppose $m<L^2$. Note that $f(m)\le m$, because $\log(m+3)\le m+2$. So
+$m\ge L/C\ge L^{1/2}$, and hence $\log(m+2)\ge\tfrac12\log L$. Also
+$\log\log(m+3)\le\log\log(L^2+3)\le2\log\log L$. Therefore
+\[
+\frac LC\le f(m)\le\frac{4m\log\log L}{\log L},
+\]
+and the lemma holds with $c(b)=1/(4C)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:pow}]
+Write $\alpha_q:=\nu_q(a)$. Among the primes dividing $b$, take $p$ with
+$\alpha_p/e_p$ maximal and $q$ with $\alpha_q/e_q$ minimal. By
+hypothesis,
+\[
+\frac{\alpha_p}{e_p}-\frac{\alpha_q}{e_q}
+=\frac{\alpha_pe_q-\alpha_qe_p}{e_pe_q}>0 .
+\]
+The numerator is a positive integer, so this difference is at least
+$1/(e_pe_q)$. Write $a^n=b^rN$ with $b\nmid N$. Then
+$r\le n\alpha_q/e_q$ by \eqref{eq:rbound}, and hence
+\[
+\nup(N)=n\alpha_p-re_p\ge ne_p\Bigl(\frac{\alpha_p}{e_p}
+-\frac{\alpha_q}{e_q}\Bigr)\ge\frac{n}{e_q}\ge\frac{n}{\log_2b},
+\]
+using $2^{e_q}\le q^{e_q}\le b$. This lower bound does not depend on
+$a$, and it is at least $n^{1/2}$ when $n\ge(\log_2b)^2$. For $n$ large
+in terms of $b$ we may therefore apply Lemma~\ref{lem:inverse} with
+$L=\tfrac12\log n$, and obtain
+\[
+c_b(a^n)=c_b(N)\ge c(b)\,\frac{\tfrac12\log n\,\log(\tfrac12\log n)}
+{\log\log(\tfrac12\log n)}\gg_b\frac{\log n\,\log\log n}{\log\log\log n}.
+\qedhere
+\]
+\end{proof}
+
+For example, if $a=2$ and $b=10$ then $r=0$, because $5\nmid2^n$, and
+$N=2^n$ has $\nu_2(N)=n$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:fact}]
+We use Legendre's formula
+\[
+\nu_q(n!)=\frac{n-s_q(n)}{q-1}\qquad(q\text{ prime}).
+\]
+In particular $\nu_q(n!)\le n/(q-1)$. Also
+$s_q(n)\le(q-1)(\log_qn+1)$, since $n$ has at most $\log_qn+1$ digits in
+base $q$.
+
+Among the primes dividing $b$, let $p$ minimise $e_p(p-1)$ and let $q$
+maximise $e_q(q-1)$, so that $e_q(q-1)>e_p(p-1)$ by hypothesis. Note that
+$e_q(q-1)<q^{e_q}\le b$ by Bernoulli's inequality, and $p-1<b$. Write
+$n!=b^rN$ with $b\nmid N$. By \eqref{eq:rbound},
+$r\le\nu_q(n!)/e_q\le n/(e_q(q-1))$. Therefore
+\[
+\begin{split}
+\nup(N)=\nup(n!)-re_p
+&\ge\frac{n-s_p(n)}{p-1}-\frac{e_pn}{e_q(q-1)}\\
+&=n\,\frac{e_q(q-1)-e_p(p-1)}{(p-1)\,e_q(q-1)}-\frac{s_p(n)}{p-1}\\
+&\ge\frac{n}{b^2}-\log_2n-1 .
+\end{split}
+\]
+In the last step, the numerator of the fraction is a positive integer,
+its denominator is less than $b^2$, and
+$s_p(n)/(p-1)\le\log_pn+1\le\log_2n+1$. The right side is at least
+$n^{1/2}$ for $n$ large in terms of $b$, and we conclude as in the proof
+of Corollary~\ref{cor:pow}.
+\end{proof}
+
+For example, when $b=10$ we have $\nu_2(n!)\approx n$ and
+$\nu_5(n!)\approx n/4$. So $r=\nu_5(n!)$, and $N=n!/10^r$ has
+$\nu_2(N)\approx3n/4$.
+
+\begin{remark}[least common multiples]\label{rem:lcm}
+Write $\Lambda_n=b^rN$ with $b\nmid N$, and recall that
+$\nu_q(\Lambda_n)=\lfloor\log_qn\rfloor$ for each prime $q$. For a
+prime-power base, Theorem~\ref{thm:main} gives nothing. Otherwise choose
+primes $p,q\mid b$ with $e_p\log p$ minimal and $e_q\log q$ maximal.
+Distinct prime powers are not equal, so $e_p\log p<e_q\log q$. By
+\eqref{eq:rbound}, $r\le\log n/(e_q\log q)$, and so
+\[
+\nup(N)\ge\lfloor\log_pn\rfloor-re_p\ge
+\left(\frac1{\log p}-\frac{e_p}{e_q\log q}\right)\log n-1.
+\]
+The coefficient of $\log n$ is positive and depends only on $b$. For
+sufficiently large $n$, Lemma~\ref{lem:inverse} with
+$L=\tfrac12\log\log n$ gives
+\[
+c_b(\Lambda_n)\gg_b
+\frac{\log\log n\,\log\log\log n}{\log\log\log\log n}.
+\]
+This is much weaker than Sanna's bound. For every prime $q$ the residual
+valuation satisfies $\nu_q(N)\le\nu_q(\Lambda_n)\le\log_2n$.
+\end{remark}
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{BD} A.~Balog and C.~Dartyge, \emph{On the sum of the digits of
+multiples}, Mosc.\ J.\ Comb.\ Number Theory \textbf{2} (2012), 3--15.
+
+\bibitem{Bug} Y.~Bugeaud, \emph{Quantitative versions of the Subspace
+Theorem and applications}, J.\ Th\'eor.\ Nombres Bordeaux \textbf{23}
+(2011), 35--57.
+
+\bibitem{EF} J.-H.~Evertse and R.~G.~Ferretti, \emph{A further improvement
+of the Quantitative Subspace Theorem}, Ann.\ of Math.\ (2) \textbf{177}
+(2013), 513--590. arXiv:1008.2340.
+
+\bibitem{ES} J.-H.~Evertse and H.~P.~Schlickewei, \emph{A quantitative
+version of the Absolute Subspace Theorem}, J.\ Reine Angew.\ Math.\
+\textbf{548} (2002), 21--127.
+
+\bibitem{Guy} R.~K.~Guy, \emph{Unsolved Problems in Number Theory}, 2nd
+ed., Springer, New York, 1994.
+
+\bibitem{Luc00} F.~Luca, \emph{Distinct digits in base $b$ expansions of
+linear recurrence sequences}, Quaest.\ Math.\ \textbf{23} (2000), 389--404.
+
+\bibitem{Luc02} F.~Luca, \emph{The number of non-zero digits of $n!$},
+Canad.\ Math.\ Bull.\ \textbf{45} (2002), 115--118.
+
+\bibitem{Rad16} D.~G.~Radcliffe, \emph{The growth of digital sums of powers
+of two}, arXiv:1605.02839 (2016).
+
+\bibitem{Rad25} D.~G.~Radcliffe, \emph{Elementary bounds on digital sums of
+powers, factorials, and LCMs}, arXiv:2511.15850 (2025), version~2 (2026).
+
+\bibitem{San} C.~Sanna, \emph{On the sum of digits of the factorial},
+J.\ Number Theory \textbf{147} (2015), 836--841.
+
+\bibitem{Sch77} H.~P.~Schlickewei, \emph{The $\mathfrak p$-adic
+Thue--Siegel--Roth--Schmidt theorem}, Arch.\ Math.\ (Basel) \textbf{29}
+(1977), 267--270.
+
+\bibitem{Schm} W.~M.~Schmidt, \emph{Diophantine Approximation}, Lecture
+Notes in Math.\ \textbf{785}, Springer, Berlin, 1980.
+
+\bibitem{SS} H.~G.~Senge and E.~G.~Straus, \emph{PV-numbers and sets of
+multiplicity}, Period.\ Math.\ Hungar.\ \textbf{3} (1973), 93--100.
+
+\bibitem{Sie} W.~Sierpi\'nski, \emph{250 Problems in Elementary Number
+Theory}, American Elsevier, New York, 1970.
+
+\bibitem{Ste} C.~L.~Stewart, \emph{On the representation of an integer in
+two different bases}, J.\ Reine Angew.\ Math.\ \textbf{319} (1980), 63--72.
+
+\bibitem{Sto} K.~B.~Stolarsky, \emph{Integers whose multiples have
+anomalous digital frequencies}, Acta Arith.\ \textbf{38} (1980), 117--128.
+
+\end{thebibliography}
+
+\end{document}
