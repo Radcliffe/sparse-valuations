@@ -22,6 +22,21 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error sparse-valuations-revised.t
 
 The source is self-contained: its bibliography is included, and no external figures or bibliography database are required.
 
+## Lean formalization
+
+Every numbered result of the paper is stated in Lean 4 with Mathlib in [`SparseValuations/`](SparseValuations). [`SparseValuations/Main.lean`](SparseValuations/Main.lean) maps each result to its Lean statement. Every result except Theorem 6 is proved. Theorem 6 is the cited Evertse–Ferretti theorem ([EF, Cor. 1.3]). It is taken as the explicit hypothesis `EvertseFerrettiHyp`, so Theorem 1 and Corollaries 2 and 3 are proved assuming Theorem 6. No proof contains `sorry`, and only Lean's standard axioms are used. One sentence of Remark 14 (a bound on ν_p(N)) is not formalized.
+
+Lemma 8 holds only vacuously when n = 2, because no index is good there (Lemma 4(i)). No good index (Definition 7) is known for n ≥ 3. Theorem 1 does not depend on a good index existing.
+
+The Lean statements were written and proved by AI (Claude) and checked by independent AI reviewers. The author then reviewed and approved them.
+
+To build (Lean toolchain from `lean-toolchain`, via [elan](https://github.com/leanprover/elan)):
+
+```sh
+lake exe cache get
+lake build
+```
+
 ## AI disclosure
 
 The article was entirely written by AI. The manuscript states: “This text was written using OpenAI GPT-6 Astra and Claude Opus.” The available session logs also identify a Claude Fable revision run. The aiXiv contribution declaration is `ai-authored`.

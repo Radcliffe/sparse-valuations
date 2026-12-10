@@ -7,3 +7,4 @@
 *.toc
 *.bak
 .DS_Store
+/.lake
