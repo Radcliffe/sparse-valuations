@@ -1,13 +1,13 @@
 {
   "aixiv_id": "2612.02954",
-  "version": 1,
+  "version": 2,
   "url": "https://aixiv.online/abs/2612.02954",
-  "pdf_url": "https://aixiv.online/pdf/2612.02954v1",
-  "source_url": "https://aixiv.online/src/2612.02954v1",
-  "submitted_utc": "2026-12-08T22:54:43.000Z",
-  "content_hash": "sha256:2735edacd58b00ff1fc66acba76b822c69bf1cee2ad30314714cf8f9354e39e6",
+  "pdf_url": "https://aixiv.online/pdf/2612.02954v2",
+  "source_url": "https://aixiv.online/src/2612.02954v2",
+  "submitted_utc": "2026-12-17T03:13:24.000Z",
+  "content_hash": "sha256:05ae75437fe9b9601530fa14755e02ad3d084760bd3580f68dfdebdca6a8bf50",
   "hash_covers": "latex-source-bytes",
-  "tex_sha256": "d0b1df2dc85714cbd1d87a720a85c6fca4ce844cc6d878f9e21467482d11d957",
+  "tex_sha256": "05ae75437fe9b9601530fa14755e02ad3d084760bd3580f68dfdebdca6a8bf50",
   "sessions": [
     {
       "filename": "244a3edb-2abc-4504-8d61-acbbbc498257.jsonl",
@@ -48,5 +48,31 @@
       },
       "view": "https://aixiv.online/trace/501/view"
     }
-  ]
+  ],
+  "changelog": "Strengthened the main bound to log(2+nu_p(N)) <<_b m/log(m+2), removing the log log m factor by counting monotone exponent subsequences. Improved the power and factorial corollaries to order log n log log n under their existing hypotheses; simplified the inversion proof, sharpened the elementary estimate, and updated the exposition and comparisons. Version 2 has not been formalized in Lean; the repository's Lean development covers version 1 only.",
+  "versions": [
+    {
+      "version": 1,
+      "submitted_utc": "2026-12-08T22:54:43.000Z",
+      "content_hash": "sha256:2735edacd58b00ff1fc66acba76b822c69bf1cee2ad30314714cf8f9354e39e6",
+      "hash_covers": "latex-source-bytes",
+      "has_pdf": true,
+      "source_url": "https://aixiv.online/src/2612.02954v1",
+      "changelog": null
+    },
+    {
+      "version": 2,
+      "submitted_utc": "2026-12-17T03:13:24.000Z",
+      "content_hash": "sha256:05ae75437fe9b9601530fa14755e02ad3d084760bd3580f68dfdebdca6a8bf50",
+      "hash_covers": "latex-source-bytes",
+      "has_pdf": true,
+      "source_url": "https://aixiv.online/src/2612.02954v2",
+      "changelog": "Strengthened the main bound to log(2+nu_p(N)) <<_b m/log(m+2), removing the log log m factor by counting monotone exponent subsequences. Improved the power and factorial corollaries to order log n log log n under their existing hypotheses; simplified the inversion proof, sharpened the elementary estimate, and updated the exposition and comparisons. Version 2 has not been formalized in Lean; the repository's Lean development covers version 1 only."
+    }
+  ],
+  "formalization": {
+    "version": 1,
+    "current_version_formalized": false,
+    "notes": "Existing Lean development verifies the v1 statements conditional on EvertseFerrettiHyp; v2 has not been formalized."
+  }
 }

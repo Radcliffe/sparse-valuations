@@ -28,11 +28,11 @@ Claude Opus.}
 \begin{abstract}
 Let $p$ be a prime dividing $b\ge2$, and let $N$ be a positive integer, not
 divisible by $b$, with $m$ nonzero base-$b$ digits. We prove that
-$\log(2+\nu_p(N))\ll_b m\log\log(m+3)/\log(m+2)$, with an effective
+$\log(2+\nu_p(N))\ll_b m/\log(m+2)$, with an effective
 constant. The proof combines the interval version of the quantitative
 Subspace Theorem, due to Evertse and Ferretti, with an elementary estimate
 for digit truncations. As consequences we obtain effective lower bounds of
-order $\log n\log\log n/\log\log\log n$ for the number of nonzero
+order $\log n\log\log n$ for the number of nonzero
 base-$b$ digits of $a^n$ and of $n!$, under explicit conditions on $a$ and
 $b$. The exposition is aimed at readers who are not specialists in
 Diophantine approximation.
@@ -58,11 +58,11 @@ its number of nonzero digits.
 Let $b\ge2$ be an integer, $p$ a prime dividing $b$, and $N$ a positive
 integer not divisible by $b$. If $m=c_b(N)$, then
 \[
-\log\bigl(2+\nup(N)\bigr)\ll_b\frac{m\log\log(m+3)}{\log(m+2)} .
+\log\bigl(2+\nup(N)\bigr)\ll_b\frac{m}{\log(m+2)} .
 \]
 \end{theorem}
 
-The shifts by $2$ and $3$ only serve to make both sides defined and
+The shifts by $2$ only serve to make both sides defined and
 positive for all $m\ge1$. The condition $b\nmid N$, which says that the
 units digit of $N$ is nonzero, cannot be dropped: $N=b^k$ has one nonzero
 digit and arbitrarily large valuation. For a prime-power base $b=p^e$
@@ -70,7 +70,7 @@ the theorem is trivial, since then $b\nmid N$ means $\nup(N)<e$. Its
 content lies in bases with at least two prime divisors. There, an
 elementary argument (Lemma~\ref{lem:trunc}) gives
 $\log(2+\nup(N))\ll_b m$, and Theorem~\ref{thm:main} improves this by a
-factor of order $\log m/\log\log m$.
+factor of order $\log m$.
 
 Under the hypotheses of the following corollaries, removing trailing
 zeros from $a^n$ and from $n!$ leaves integers with a large valuation at
@@ -81,7 +81,7 @@ digits.
 Let $a,b\ge2$ be integers, and suppose that the ratios
 $\nu_q(a)/\nu_q(b)$, for primes $q\mid b$, are not all equal. Then
 \[
-c_b(a^n)\gg_b\frac{\log n\,\log\log n}{\log\log\log n}\qquad(n\ge n_0(b)).
+c_b(a^n)\gg_b\log n\,\log\log n\qquad(n\ge n_0(b)).
 \]
 The implied constant and $n_0(b)$ are effective and do not depend on $a$.
 \end{corollary}
@@ -90,7 +90,7 @@ The implied constant and $n_0(b)$ are effective and do not depend on $a$.
 Let $b\ge2$ be an integer such that the numbers $\nu_q(b)(q-1)$, for
 primes $q\mid b$, are not all equal. Then
 \[
-c_b(n!)\gg_b\frac{\log n\,\log\log n}{\log\log\log n}\qquad(n\ge n_0(b)),
+c_b(n!)\gg_b\log n\,\log\log n\qquad(n\ge n_0(b)),
 \]
 with an effective implied constant and $n_0(b)$.
 \end{corollary}
@@ -128,8 +128,8 @@ Corollary~\ref{cor:pow} has the same hypothesis. Indeed, the ratios
 $\nu_q(a)/\nu_q(b)$ are all equal precisely when $d^u=b^w$ for some
 integers $u\ge1$ and $w\ge0$, that is, when $\log d/\log b$ is rational.
 So Corollary~\ref{cor:pow} improves Radcliffe's bound by a
-factor $\log\log n/\log\log\log n$. It improves Stewart's bound by a
-factor $(\log\log n)^2/\log\log\log n$, but under a stronger hypothesis:
+factor $\log\log n$. It improves Stewart's bound by a
+factor $(\log\log n)^2$, but under a stronger hypothesis:
 if $a^u=b^w$ then all the ratios equal $w/u$, while for $(a,b)=(3,10)$ or
 $(30,10)$ the ratios are all equal although $\log a/\log b$ is
 irrational. In both examples, removing the trailing zeros of $a^n$ leaves
@@ -157,7 +157,7 @@ and the same bounds follow for $c_b$.
 
 For the bases $b$ that satisfy its hypothesis,
 Corollary~\ref{cor:fact} improves Sanna's bound for $n!$ by a factor
-$\log\log n/(\log\log\log n)^2$. For bases to which it does not apply,
+$\log\log n/\log\log\log n$. For bases to which it does not apply,
 such as prime powers and $b=12$, Sanna's bound remains the strongest
 cited here. Our method does not improve Sanna's bound for $\Lambda_n$:
 after the trailing zeros of $\Lambda_n$ are removed, the valuations that
@@ -252,12 +252,16 @@ because $\kappa_j\ge1$.
 If $t=m$ then $N_t=N$. In both cases $p^V\le N_t<b^{\kappa_t}$.
 \end{proof}
 
-Iterating (i) from $\kappa_1=1$ gives $\kappa_t\le(\lambda+1)^{t-1}$,
-and then (ii) gives
+Iterating the weaker inequality in (i) from $\kappa_1=1$ gives
+$\kappa_t\le(\lambda+1)^{t-1}$, and hence $\log(2+V)\ll_b m$.
+For $\lambda>1$, retaining the affine recurrence
+$\kappa_{j+1}<\lambda\kappa_j+1$ gives the sharper estimate
 \begin{equation}\label{eq:elem}
-V<(\lambda+1)^{m-1}\log_pb .
+\kappa_t\le\frac{\lambda^t-1}{\lambda-1},\qquad
+V<\frac{\lambda^m-1}{\lambda-1}\log_pb .
 \end{equation}
-This is the elementary bound $\log(2+V)\ll_b m$.
+Thus $\log(2+V)\le m\log\lambda+O_b(1)$. When $\lambda=1$,
+we have $b=p^e$ and $V<e$ directly from $b\nmid N$.
 
 \begin{example}\label{ex:9003008}
 Take $b=10$ and $p=2$, so $e=1$ and $\lambda\approx3.32$. The number
@@ -310,15 +314,15 @@ As there are about $m/n$ disjoint windows, we obtain
 \[
 \log V\ll_b \frac{m}{n}+M\log n .
 \]
-Since $M=\exp(O_b(n\log n))$, we can take $n$ of order
-$\log m/\log\log m$ while keeping $M\le\sqrt m$, and the theorem follows.
+Since $M=\exp(O_b(n))$, we can take $n$ of order $\log m$ while
+keeping $M\le\sqrt m$, and the theorem follows.
 
-Two technical points complicate this outline. First, the Subspace
-Theorem applies to a fixed system of inequalities, while our vectors
-satisfy inequalities that vary with $N$ and $j$. We handle this by
-sorting the vectors into finitely many systems (Lemma~\ref{lem:mahler}).
-This step is the source of the factor $\exp(O_b(n\log n))$ in $M$, and
-hence of the factor $\log\log m$ in the theorem. Second, good windows
+Two points need care. First, the Subspace Theorem applies to a fixed
+system of inequalities, while our vectors satisfy inequalities that
+vary with $N$ and $j$. We round their exponents to a finite grid. For
+coordinates carrying the same digit, these exponents form monotone
+subsequences at each place. Counting these subsequences gives only
+$\exp(O_b(n))$ systems (Lemma~\ref{lem:mahler}). Second, good windows
 may overlap, so the counting needs some care (Lemma~\ref{lem:count}).
 
 \section{Background: absolute values, heights and the Subspace Theorem}
@@ -560,8 +564,13 @@ vector. Following Mahler (cf.\ \cite[\S21]{ES}), we round each vector's
 exponents to a coarse grid, so that only finitely many systems arise.
 
 \begin{lemma}[finitely many systems]\label{lem:mahler}
+Put
+\[
+B:=b-1,\qquad Q:=\lfloor8\lambda\sigma n\rfloor+1,\qquad
+D_n:=B^{n-1}Q^\sigma 2^{\sigma(BQ+n-1)}.
+\]
 There is a set $\mathcal D$, depending only on $b$, $p$ and $n$, of at
-most $(7\lambda\sigma n^2)^{n\sigma}$ exponent tuples
+most $D_n=\exp(O_b(n))$ exponent tuples
 $(d_{iv})_{v\in S,\,1\le i\le n}$, each with
 \[
 d_{iv}\le0\quad\text{for all }v,i,\qquad
@@ -572,59 +581,78 @@ system \eqref{eq:system} for some $(d_{iv})\in\mathcal D$.
 \end{lemma}
 
 \begin{proof}
-Let $\gamma:=\varepsilon/(2n\sigma)$ be the grid spacing, and let
-$\mathcal G$ be the set of tuples $(d^*_{iv})$ with all entries in
-$\gamma\Z\cap[-(n+1),0]$ and with total
-$\Sigma^*:=\sum_{v,i}d^*_{iv}\le-n-\varepsilon/2$. For such a tuple put
-\[
-d_{iv}:=\rho\,d^*_{iv},\qquad
-\rho:=\frac{n+\varepsilon/2}{-\Sigma^*}\in(0,1].
-\]
-The scaled tuple has total exactly $-n-\varepsilon/2$, and
-$d^*_{iv}\le d_{iv}\le0$. Let $\mathcal D$ be the set of all these
-scaled tuples. Each entry of a tuple in $\mathcal G$ takes at most
-\[
-\frac{n+1}{\gamma}+1=4\lambda\sigma n(n+1)+1\le7\lambda\sigma n^2
-\]
-values (the inequality uses $n\ge2$ and $\lambda\sigma\ge1$), and there
-are $n\sigma$ entries. This gives the bound on $\#\mathcal D$.
-
-Now fix a good $j$, write $x=x^{(j)}$, and define the actual exponents
+Fix a good $j$, write $x=x^{(j)}$, and define the actual exponents
 \[
 a_{iv}:=\frac{\log\bigl(|L^{(v)}_i(x)|_v/\|x\|_v\bigr)}{\log H(x)} .
 \]
-These are finite, because no form vanishes at $x$ (all coordinates and
-their sum are positive) and $H(x)>1$ by Lemma~\ref{lem:point}(i). By
-definition, $x$ solves \eqref{eq:system} with the exponents $a_{iv}$,
-and hence with any larger exponents. We have $a_{iv}\le0$: at $\infty$
-the forms are coordinates, and at a prime $v$ the ultrametric inequality
-\eqref{eq:ultra} gives $|L^{(v)}_i(x)|_v\le\|x\|_v$ even for the sum
-form. Moreover, by Lemma~\ref{lem:point}(ii),
+These are finite, because all coordinates and their sum are positive,
+and $H(x)>1$ by Lemma~\ref{lem:point}(i). The vector $x$ solves
+\eqref{eq:system} with exponents $a_{iv}$, and hence with any larger
+exponents. We first bound and round them, then count the resulting tuples.
+
+\emph{Bounds and rounding.} We have $a_{iv}\le0$: at $\infty$ the forms
+are coordinates, and at a prime the ultrametric inequality gives
+$|L^{(v)}_i(x)|_v\le\|x\|_v$, including for the sum form. For a lower
+bound, every form value is a positive integer at most $N_j$. At infinity,
+$|L^{(\infty)}_i(x)|_\infty/\|x\|_\infty\ge1/N_j$. At a finite prime
+$q$, any integer $1\le z\le N_j$ satisfies $|z|_q\ge1/z\ge1/N_j$,
+and $\|x\|_q\le1$, so the same lower bound holds. Since
+$N_j<b^{\kappa_j}<H(x)^2$ by Lemma~\ref{lem:point}(i), we obtain
+\[
+-2<a_{iv}\le0.
+\]
+Put $\gamma:=\varepsilon/(2n\sigma)$ and round upward:
+\[
+d^*_{iv}:=\gamma\lceil a_{iv}/\gamma\rceil
+\in\gamma\Z\cap[-2,0],\qquad a_{iv}\le d^*_{iv}<a_{iv}+\gamma.
+\]
+The grid has $Q=\lfloor2/\gamma\rfloor+1$ elements. By
+Lemma~\ref{lem:point}(ii),
 \begin{equation}\label{eq:asum}
-\sum_{v,i}a_{iv}\le-n-\varepsilon .
+\Sigma^*:=\sum_{v,i}d^*_{iv}
+<\sum_{v,i}a_{iv}+n\sigma\gamma
+\le-n-\varepsilon/2.
 \end{equation}
 
-Clip each $a_{iv}$ from below at $-(n+1)$ and round the result up to
-the grid:
+\emph{Counting monotone subsequences.} Write the last $n-1$ coordinates as
 \[
-d^*_{iv}:=\gamma\,\Bigl\lceil\frac{\max(a_{iv},\,-(n+1))}{\gamma}
-\Bigr\rceil ,
-\qquad\text{so that}\qquad
-a_{iv}\le d^*_{iv}\in\gamma\Z\cap[-(n+1),0].
+x_i=\delta_i b^{h_i}\quad(2\le i\le n),\qquad
+h_2<\dots<h_n,\quad\delta_i\in\{1,\dots,B\}.
 \]
-We claim that $(d^*_{iv})\in\mathcal G$. If some $a_{iv}$ is less than
-$-(n+1)$, then the corresponding entry $d^*_{iv}$ is less than
-$-(n+1)+\gamma$, and all other entries are at most $0$, so
-$\Sigma^*<-(n+1)+\gamma\le-n-\varepsilon/2$. Otherwise each of the
-$n\sigma$ entries was increased by less than $\gamma$, so by
-\eqref{eq:asum}
+There are at most $B^{n-1}$ digit patterns $(\delta_2,\dots,\delta_n)$.
+Fix one, and let $r_d$ count the occurrences of digit $d$. Within the
+subsequence with $\delta_i=d$, the exponents $a_{i\infty}$ increase with
+$h_i$. At each finite place $q\in S$, they decrease, since
 \[
-\Sigma^*<\sum_{v,i}a_{iv}+n\sigma\gamma\le-n-\varepsilon+\frac\varepsilon2
-=-n-\frac\varepsilon2 .
+a_{iq}=\frac{-\nu_q(d)\log q-h_i\nu_q(b)\log q-\log\|x\|_q}
+{\log H(x)}\qquad(\delta_i=d,\ i\ge2).
 \]
-This proves the claim. Since $a_{iv}\le d^*_{iv}\le d_{iv}$, the vector
-$x$ solves \eqref{eq:system} with the scaled exponents
-$(d_{iv})\in\mathcal D$.
+Rounding upward preserves these monotonicity relations. The sum form
+occurs only at coordinate $1$, which we count separately.
+
+A weakly monotone sequence of length $r$ in a grid of size $Q$ has
+$\binom{Q+r-1}{r}\le2^{Q+r-1}$ possibilities. At each place, coordinate
+$1$ has at most $Q$ choices. Since $\sum_{d=1}^B r_d=n-1$, the total
+number of rounded tuples, over all digit patterns, is at most
+\[
+B^{n-1}\left(Q\prod_{d=1}^B2^{Q+r_d-1}\right)^\sigma
+\le B^{n-1}Q^\sigma2^{\sigma(BQ+n-1)}=D_n.
+\]
+Here the bound also holds for an empty subsequence. Since $Q=O_b(n)$,
+we have $\log D_n=O_b(n)$, with an effective constant.
+
+\emph{Fixed systems.} Enumerate all digit patterns and all grid tuples
+with these monotonicity relations, retaining those with
+$\Sigma^*\le-n-\varepsilon/2$. This family depends only on $b$, $p$ and
+$n$, and contains every tuple arising above. For each retained tuple put
+\[
+d_{iv}:=\rho d^*_{iv},\qquad
+\rho:=\frac{n+\varepsilon/2}{-\Sigma^*}\in(0,1].
+\]
+Let $\mathcal D$ be the set of these scaled tuples. Their entries have
+total $-n-\varepsilon/2$, and $a_{iv}\le d^*_{iv}\le d_{iv}\le0$ for
+every tuple arising from a good vector. Scaling adds no choices, so
+$\#\mathcal D\le D_n$, as required.
 \end{proof}
 
 We now apply Theorem~\ref{thm:EF} to each system in $\mathcal D$ and
@@ -637,7 +665,7 @@ Put
 \omega:=8\lambda n\log 6n,\qquad K_1:=8\lambda n\log_bn ,
 \]
 \[
-M:=(7\lambda\sigma n^2)^{n\sigma}\cdot10^6\,2^{2n}n^{12}(4\lambda)^2
+M:=D_n\cdot10^6\,2^{2n}n^{12}(4\lambda)^2
 \log(24\lambda n).
 \]
 There is a set $U\subset\R$, depending only on $b$, $p$ and $n$, which
@@ -734,13 +762,10 @@ $u$ by at most $\theta$.
 Since $b$ has finitely many prime divisors, we may let the constants
 depend on $p$ as well as $b$. Put
 \[
-f(m):=\frac{m\log\log(m+3)}{\log(m+2)},\qquad\text{so that}\quad
-f(m)\ge\frac{\log\log4}{\log3}>\frac14
+f(m):=\frac{m}{\log(m+2)}\ge\frac1{\log3}\qquad(m\ge1),
 \]
-for all $m\ge1$, since $\log\log(m+3)\ge\log\log4$ and
-$m+2\le3^m$.
-If $t=1$, then Lemma~\ref{lem:trunc}(ii) gives $V<\log_pb$, and the
-theorem holds because $f(m)>\frac14$. So assume $t\ge2$. Then
+since $m+2\le3^m$. If $t=1$, then Lemma~\ref{lem:trunc}(ii) gives
+$V<\log_pb$, and the theorem follows. So assume $t\ge2$. Then
 $V\ge ek_2\ge1$ by the definition of $t$.
 
 \emph{Step 1: a bound for each $n$.} We apply Lemma~\ref{lem:count} to
@@ -772,51 +797,42 @@ $\log V<u_t+\log\log_pb$. Hence, for every $n\ge2$,
 +\log(\lambda+1)+\frac{m\log(4\lambda)}{n-1}.
 \end{equation}
 
-\emph{Step 2: choosing $n$.} Since $\lambda\le\log_2b$ and
-$\sigma\le1+\log_2b$, the definitions of $M$, $K_0$ and $\omega$ show
-that there is an effective constant $C_b\ge1$ with
+\emph{Step 2: choosing $n$.} Lemma~\ref{lem:mahler} gives
+$D_n=\exp(O_b(n))$. The definitions of $M$, $K_0$ and $\omega$ therefore
+show that there is an effective constant $C_b\ge1$ with
 \[
-\log M\le C_bn\log n,\qquad\log K_0\le C_bn,\qquad
+\log M\le C_bn,\qquad\log K_0\le C_bn,\qquad
 \log\bigl(2\omega(\lambda+1)\bigr)\le C_b\log n
 \]
-for all $n\ge2$.
-For $m\ge3$ put
+for all $n\ge2$. For sufficiently large $m$, take
 \[
-n:=\Bigl\lfloor\frac{\log m}{2C_b\log\log m}\Bigr\rfloor ,
+n:=\Bigl\lfloor\frac{\log m}{2C_b}\Bigr\rfloor.
 \]
-and choose an effective $m_0(b)$ so large that for $m\ge m_0(b)$ we have
-$2\le n\le\log m$ and $n\ge\log m/(4C_b\log\log m)$. For such $m$,
+Choose an effective $m_0(b)$ so large that for $m\ge m_0(b)$ we have
+$2\le n\le\log m$ and $n\ge\log m/(4C_b)$. Then
+$\log M\le C_bn\le\tfrac12\log m$, so $M\le\sqrt m$.
+Substituting into \eqref{eq:final}, and using $n-1\ge n/2$, gives
 \[
-\log M\le C_bn\log n\le C_b\cdot\frac{\log m}{2C_b\log\log m}\cdot
-\log\log m=\frac{\log m}{2},
+\log V\ll_b\log m+\sqrt m\log\log m+\frac m{\log m}
+\ll_b f(m).
 \]
-that is, $M\le m^{1/2}$. The terms of \eqref{eq:final} are then bounded
-as follows:
-\begin{itemize}
-\item $\log K_0\le C_bn\le C_b\log m$;
-\item $M\log\bigl(2\omega(\lambda+1)\bigr)\le C_bm^{1/2}\log\log m$;
-\item $\dfrac{m\log(4\lambda)}{n-1}\le\dfrac{2m\log(4\lambda)}{n}
-\le8C_b\log(4\lambda)\,\dfrac{m\log\log m}{\log m}$.
-\end{itemize}
-All of these, and the two remaining constant terms, are $\ll_b f(m)$.
-Since $V\ge1$ we have $\log(2+V)\le\log V+\log3$, and the theorem
-follows for $m\ge m_0(b)$.
+Since $V\ge1$, we have $\log(2+V)\le\log V+\log3$, which proves the
+claim for $m\ge m_0(b)$.
 
-\emph{Step 3: small $m$.} For $m<m_0(b)$ the elementary bound
-\eqref{eq:elem} gives $\log(2+V)\ll_bm<m_0(b)<4m_0(b)f(m)$.
+\emph{Step 3: small $m$.} For $m<m_0(b)$ the elementary bound gives
+$\log(2+V)\ll_b m=f(m)\log(m+2)\le f(m)\log(m_0(b)+2)$.
+This completes the proof.
 \end{proof}
 
 \begin{remark}\label{rem:constants}
-The factor $\log\log m$ in Theorem~\ref{thm:main} comes only from
-Lemma~\ref{lem:mahler}: the number of systems is $\exp(O_b(n\log n))$,
-while each system contributes only $\exp(O_b(n))$ intervals. The
-constants are astronomically large. For $b=10$ and $p=2$ we have
-$M>10^{28}$ when $n=2$ and $M>10^{41}$ when $n\ge3$. With $n=2$ the
-bound \eqref{eq:final} is weaker than the elementary bound
-\eqref{eq:elem}, because $\log(4\lambda)>\log(\lambda+1)$. So in this
-case our displayed bound can improve on \eqref{eq:elem} only when
-$m>10^{41}$. This is only a necessary condition, not a sufficient
-threshold for improvement.
+Both the number of systems in Lemma~\ref{lem:mahler} and the number of
+intervals per system are $\exp(O_b(n))$. The monotonicity within each
+digit class is essential to this estimate: counting the rounded entries
+independently would give $\exp(O_b(n\log n))$ systems and introduce an
+extra factor $\log\log m$ in the final bound. Our explicit bound $D_n$
+is deliberately generous, and the resulting constants are very large.
+The theorem gives an effective asymptotic improvement over the elementary
+bound; we do not claim a practical threshold for that improvement.
 \end{remark}
 
 \section{Proofs of the corollaries}\label{sec:consequences}
@@ -842,22 +858,22 @@ property. Let $N\ge1$ be an integer with $b\nmid N$, let $p\mid b$ be
 prime, and suppose that $\log(2+\nup(N))\ge L$ for some $L\ge L_0(b)$.
 Then
 \[
-c_b(N)\ge c(b)\,\frac{L\log L}{\log\log L}.
+c_b(N)\ge c(b)\,L\log L.
 \]
 \end{lemma}
 
 \begin{proof}
-Let $m=c_b(N)$, let $C=C(b)\ge1$ be the implied constant in
-Theorem~\ref{thm:main}, and let $f$ be as in the proof of that theorem,
-so that $L\le Cf(m)$. We take $L_0(b)$ large enough for the following
-estimates. If $m\ge L^2$, then $m\ge L\log L/\log\log L$ and we are done.
-Suppose $m<L^2$. Note that $f(m)\le m$, because $\log(m+3)\le m+2$. So
-$m\ge L/C\ge L^{1/2}$, and hence $\log(m+2)\ge\tfrac12\log L$. Also
-$\log\log(m+3)\le\log\log(L^2+3)\le2\log\log L$. Therefore
+Let $m=c_b(N)$ and let $C=C(b)\ge1$ be the implied constant in
+Theorem~\ref{thm:main}. Then
 \[
-\frac LC\le f(m)\le\frac{4m\log\log L}{\log L},
+L\le C\frac m{\log(m+2)}\le Cm,
 \]
-and the lemma holds with $c(b)=1/(4C)$.
+since $\log(m+2)\ge\log3>1$. Thus $m\ge L/C$. For $L\ge C^2$ this
+gives $\log(m+2)\ge\tfrac12\log L$, and hence
+\[
+m\ge\frac LC\log(m+2)\ge\frac{L\log L}{2C}.
+\]
+We may therefore take $c(b)=1/(2C)$ and $L_0(b)=\max(2,C^2)$.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:pow}]
@@ -880,8 +896,8 @@ $a$, and it is at least $n^{1/2}$ when $n\ge(\log_2b)^2$. For $n$ large
 in terms of $b$ we may therefore apply Lemma~\ref{lem:inverse} with
 $L=\tfrac12\log n$, and obtain
 \[
-c_b(a^n)=c_b(N)\ge c(b)\,\frac{\tfrac12\log n\,\log(\tfrac12\log n)}
-{\log\log(\tfrac12\log n)}\gg_b\frac{\log n\,\log\log n}{\log\log\log n}.
+c_b(a^n)=c_b(N)\ge\frac{c(b)}2\log n\,\log(\tfrac12\log n)
+\gg_b\log n\,\log\log n.
 \qedhere
 \]
 \end{proof}
@@ -938,7 +954,7 @@ sufficiently large $n$, Lemma~\ref{lem:inverse} with
 $L=\tfrac12\log\log n$ gives
 \[
 c_b(\Lambda_n)\gg_b
-\frac{\log\log n\,\log\log\log n}{\log\log\log\log n}.
+\log\log n\,\log\log\log n.
 \]
 This is much weaker than Sanna's bound. For every prime $q$ the residual
 valuation satisfies $\nu_q(N)\le\nu_q(\Lambda_n)\le\log_2n$.

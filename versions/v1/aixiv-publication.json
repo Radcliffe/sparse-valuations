@@ -1,0 +1,52 @@
+{
+  "aixiv_id": "2612.02954",
+  "version": 1,
+  "url": "https://aixiv.online/abs/2612.02954",
+  "pdf_url": "https://aixiv.online/pdf/2612.02954v1",
+  "source_url": "https://aixiv.online/src/2612.02954v1",
+  "submitted_utc": "2026-12-08T22:54:43.000Z",
+  "content_hash": "sha256:2735edacd58b00ff1fc66acba76b822c69bf1cee2ad30314714cf8f9354e39e6",
+  "hash_covers": "latex-source-bytes",
+  "tex_sha256": "d0b1df2dc85714cbd1d87a720a85c6fca4ce844cc6d878f9e21467482d11d957",
+  "sessions": [
+    {
+      "filename": "244a3edb-2abc-4504-8d61-acbbbc498257.jsonl",
+      "size": 2500261,
+      "sha256": "de068dd339f74c5a67f810ae02b2ce733416d8d3276b1c370d338fe99e97fc0f",
+      "format": "claude-code",
+      "redacted": {
+        "key": 0,
+        "path": 0,
+        "email": 9,
+        "ip": 0
+      },
+      "view": "https://aixiv.online/trace/499/view"
+    },
+    {
+      "filename": "940bb2f8-77fa-48bd-a3ad-4acc990878fb.jsonl",
+      "size": 2007374,
+      "sha256": "ae04cfc2899db567cce00cc1e91707de2be25e9336b6437291e30506b3d6af2a",
+      "format": "claude-code",
+      "redacted": {
+        "key": 0,
+        "path": 0,
+        "email": 6,
+        "ip": 0
+      },
+      "view": "https://aixiv.online/trace/500/view"
+    },
+    {
+      "filename": "rollout-2026-10-27T09-40-56-01a17dce-a3af-7ac1-a4d1-89bc8bf4ffbf.jsonl",
+      "size": 26010716,
+      "sha256": "d23964b6d29d6a93a2344449ffaaf3c02bb2a346a58c7ee8669fa9156db868e0",
+      "format": "codex",
+      "redacted": {
+        "key": 3,
+        "path": 9,
+        "email": 13,
+        "ip": 0
+      },
+      "view": "https://aixiv.online/trace/501/view"
+    }
+  ]
+}
